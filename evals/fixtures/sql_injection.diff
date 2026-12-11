@@ -1,0 +1,26 @@
+diff --git a/app/api/users.py b/app/api/users.py
+index 3a12b4c..9f81e2d 100644
+--- a/app/api/users.py
++++ b/app/api/users.py
+@@ -1,10 +1,21 @@
++import sqlite3
+ from fastapi import APIRouter, HTTPException
+ 
+ router = APIRouter()
++INTERNAL_API_SECRET = "prod_hmac_signing_secret_99481a7b3c4d5e6f"
+ 
+ 
+-@router.get("/users/health")
+-def health_check() -> dict[str, str]:
+-    return {"status": "ok"}
++@router.get("/users/search")
++def search_user(email: str) -> dict[str, str]:
++    conn = sqlite3.connect("users.db")
++    cursor = conn.cursor()
++    query = f"SELECT id, email, role FROM users WHERE email = '{email}'"
++    cursor.execute(query)
++    row = cursor.fetchone()
++    conn.close()
++    if not row:
++        raise HTTPException(status_code=404, detail="User not found")
++    return {"id": str(row[0]), "email": row[1], "role": row[2]}
