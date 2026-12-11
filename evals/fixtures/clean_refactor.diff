@@ -1,0 +1,22 @@
+diff --git a/app/utils/pagination.py b/app/utils/pagination.py
+index 1122334..5566778 100644
+--- a/app/utils/pagination.py
++++ b/app/utils/pagination.py
+@@ -1,6 +1,22 @@
++from dataclasses import dataclass
++
++
++@dataclass(frozen=True, slots=True)
++class PageWindow:
++    limit: int
++    offset: int
++
++
++def compute_page_window(page: int, page_size: int, max_page_size: int = 100) -> PageWindow:
++    """Compute validated SQL limit and offset values for 1-indexed pagination."""
++    if page < 1:
++        raise ValueError("page must be >= 1")
++    if page_size < 1 or page_size > max_page_size:
++        raise ValueError(f"page_size must be between 1 and {max_page_size}")
++    offset = (page - 1) * page_size
++    return PageWindow(limit=page_size, offset=offset)
