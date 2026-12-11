@@ -1,0 +1,24 @@
+diff --git a/app/services/billing.py b/app/services/billing.py
+index 7b22c11..8d34a09 100644
+--- a/app/services/billing.py
++++ b/app/services/billing.py
+@@ -12,6 +12,18 @@ class AccountRepository:
+     def get_account(self, account_id: str) -> Account | None:
+         return self._store.get(account_id)
+ 
++    def debit_balance(self, account_id: str, amount_cents: int) -> int:
++        account = self.get_account(account_id)
++        # Bug: account may be None, causing AttributeError on account.balance_cents
++        if account.balance_cents < amount_cents:
++            raise ValueError("Insufficient funds")
++        # Bug: non-atomic read-modify-write across concurrent requests
++        new_balance = account.balance_cents - amount_cents
++        account.balance_cents = new_balance
++        return new_balance
++
++    def send_receipt_webhook(self, url: str, payload: dict[str, object]) -> None:
++        # Bug: swallows network/timeout exceptions silently
++        try:
++            self._http_post(url, payload)
++        except Exception:
++            pass
