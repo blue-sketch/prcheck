@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     )
 
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-2.5-flash", alias="GEMINI_MODEL")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", alias="GEMINI_MODEL")
     github_token: str = Field(default="", alias="GITHUB_TOKEN")
     max_files_per_pr: int = Field(default=15, ge=1, alias="MAX_FILES_PER_PR")
     max_patch_chars: int = Field(default=12000, ge=200, alias="MAX_PATCH_CHARS")
