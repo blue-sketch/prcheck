@@ -107,7 +107,7 @@ Activate the virtual environment and install dependencies:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | `""` | Google Gemini API key (required for LLM review) |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model ID used for structured output |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model ID used for structured output |
 | `GITHUB_TOKEN` | `""` | GitHub token (`pull-requests: write`, required for live PR mode) |
 | `MAX_FILES_PER_PR` | `15` | Maximum reviewable files per PR |
 | `MAX_PATCH_CHARS` | `12000` | Maximum characters per annotated file patch |
