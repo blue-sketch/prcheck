@@ -161,3 +161,6 @@ ruff check src tests evals
 pytest -v
 python evals/run_eval.py
 ```
+o/p 
+<img width="1802" height="958" alt="image" src="https://github.com/user-attachments/assets/55a3748c-7826-4c76-b825-f24daaddb18c" />
+
